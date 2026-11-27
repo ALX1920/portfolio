@@ -138,6 +138,42 @@ a {
     color: var(--accent-blue);
 }
 
+/* Botón hamburguesa: oculto en escritorio */
+.nav__toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    background: transparent;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.nav__toggle-bar {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: var(--text-main);
+    border-radius: 2px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav__toggle[aria-expanded="true"] .nav__toggle-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.nav__toggle[aria-expanded="true"] .nav__toggle-bar:nth-child(2) {
+    opacity: 0;
+}
+
+.nav__toggle[aria-expanded="true"] .nav__toggle-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
 /* ==========================================
    SECCIONES GENERALES
 ========================================== */
@@ -147,6 +183,8 @@ a {
 
 .section {
     padding: 50px 0;
+    /* Evita que el header fijo tape el título al navegar con el menú */
+    scroll-margin-top: 64px;
 }
 
 .section--soft {
@@ -326,10 +364,37 @@ a {
         order: -1;
     }
 
+    .nav__toggle {
+        display: flex;
+    }
+
+    /* Menú desplegable bajo el header */
     .nav__menu {
-        gap: 12px;
-        font-size: 0.8rem;
-        flex-wrap: wrap;
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 5%;
+        font-size: 0.95rem;
+        background: rgba(2,6,23,0.98);
+        border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav__menu--open {
+        display: flex;
+    }
+
+    .nav__menu .nav__link {
+        display: block;
+        padding: 12px 0;
+    }
+
+    .nav__menu .nav__link::after {
+        display: none;
     }
 
     .nav__name {

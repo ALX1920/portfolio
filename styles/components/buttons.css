@@ -137,7 +137,20 @@
     background: rgba(15,23,42,0.9);
     border: 1px solid var(--accent-blue);
     color: var(--accent-blue);
+    font: inherit;
+    font-size: 0.8rem;
     cursor: pointer;
+}
+
+.contact__copy:hover {
+    background: rgba(56,189,248,0.1);
+}
+
+/* Estado "próximamente" en lugar de links vacíos */
+.status {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-style: italic;
 }
 
 .contact__link {

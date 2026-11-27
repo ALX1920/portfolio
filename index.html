@@ -51,8 +51,15 @@
                 <span class="nav__name">Alejandro Martínez</span>
             </div>
 
+            <!-- Botón de menú (solo visible en móvil) -->
+            <button type="button" class="nav__toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
+                <span class="nav__toggle-bar"></span>
+                <span class="nav__toggle-bar"></span>
+                <span class="nav__toggle-bar"></span>
+            </button>
+
             <!-- Menú principal -->
-            <ul class="nav__menu">
+            <ul class="nav__menu" id="nav-menu">
                 <li><a href="#proyectos" class="nav__link">Proyectos</a></li>
                 <li><a href="#sobre-mi" class="nav__link">Sobre mí</a></li>
                 <li><a href="#habilidades" class="nav__link">Habilidades</a></li>
@@ -109,7 +116,7 @@
 
             <div class="hero__photo">
                 <div class="hero__photo-frame">
-                    <img src="img/perfil.jpeg" alt="Foto de Alejandro" class="hero__img">
+                    <img src="img/perfil.jpeg" alt="Alejandro Martínez" class="hero__img">
                 </div>
             </div>
         </section>
@@ -145,7 +152,7 @@
                 <!-- ====== PROYECTO 1 ====== -->
                 <article class="project-card">
                     <div class="project-card__image-wrapper">
-                        <img src="img/gargantua.png" alt="Captura de TimeMiller" class="project-card__image">
+                        <img src="img/gargantua.webp" alt="Captura de TimeMiller" class="project-card__image" width="800" height="534" loading="lazy" decoding="async">
                     </div>
 
                     <div class="project-card__content">
@@ -163,8 +170,8 @@
                         </div>
 
                         <div class="project-card__links">
-                            <a href="https://github.com/ALX1920/TimeMiller" class="project-card__link">Ver código</a>
-                            <a href="https://timemiller.gargantua.interestelar.alejandromtz.dev" class="project-card__link">Ver demo</a>
+                            <a href="https://github.com/ALX1920/TimeMiller" target="_blank" rel="noopener" class="project-card__link">Ver código</a>
+                            <a href="https://timemiller.gargantua.interestelar.alejandromtz.dev" target="_blank" rel="noopener" class="project-card__link">Ver demo</a>
                         </div>
                     </div>
                 </article>
@@ -172,7 +179,7 @@
                 <!-- ====== PROYECTO 2 ====== -->
                 <article class="project-card">
                     <div class="project-card__image-wrapper">
-                        <img src="img/portada.png" alt="Captura de ChronoCreatures" class="project-card__image">
+                        <img src="img/portada.webp" alt="Captura de ChronoCreatures" class="project-card__image" width="800" height="534" loading="lazy" decoding="async">
                     </div>
 
                     <div class="project-card__content">
@@ -193,8 +200,7 @@
                         </div>
 
                         <div class="project-card__links">
-                            <a href="#" class="project-card__link">En progreso</a>
-                            <a href="#" class="project-card__link">Demo</a>
+                            <span class="status">En desarrollo · código y demo próximamente</span>
                         </div>
                     </div>
                 </article>
@@ -227,7 +233,7 @@
             </div>
 
             <div class="section__actions">
-                <a href="#" id="btn-ver-mas-proyectos" class="btn btn--secondary">Ver más proyectos</a>
+                <a href="https://github.com/ALX1920?tab=repositories" target="_blank" rel="noopener" class="btn btn--secondary">Ver más proyectos en GitHub</a>
             </div>
         </section>
 
@@ -462,7 +468,7 @@
                     <p class="blog-card__excerpt">
                         Resumen de comandos, conceptos y prácticas que me han ayudado a entender mejor el sistema.
                     </p>
-                    <a href="#" class="blog-card__link">Ver artículo</a>
+                    <span class="status">Próximamente</span>
                 </article>
 
                 <article class="blog-card">
@@ -470,7 +476,7 @@
                     <p class="blog-card__excerpt">
                         Ideas y conceptos que voy descubriendo mientras me introduzco al mundo de la seguridad.
                     </p>
-                    <a href="#" class="blog-card__link">Ver artículo</a>
+                    <span class="status">Próximamente</span>
                 </article>
             </div>
         </section>
@@ -488,20 +494,20 @@
                 <div class="contact__email">
                     <span class="contact__label">Email</span>
                     <span id="email-gmail" class="contact__value">alejandromtz200102@gmail.com</span>
-                    <span id="copy-gmail" class="contact__copy" role="button" tabindex="0">Copiar correo</span>
+                    <button type="button" id="copy-gmail" class="contact__copy">Copiar correo</button>
                 </div>
 
                 <div class="contact__email">
                     <span class="contact__label">Outlook</span>
                     <span id="email-outlook" class="contact__value">alejandromtz200102@outlook.com</span>
-                    <span id="copy-outlook" class="contact__copy" role="button" tabindex="0">Copiar correo</span>
+                    <button type="button" id="copy-outlook" class="contact__copy">Copiar correo</button>
                 </div>
 
                 <div class="contact__channels">
                     <span class="contact__label">Enviar por:</span>
                     <div class="contact__links">
                         <a href="mailto:alejandromtz200102@gmail.com" class="contact__link">Email</a>
-                        <a href="https://wa.me/4776404850" target="_blank" rel="noopener" class="contact__link">WhatsApp</a>
+                        <a href="https://wa.me/524776404850" target="_blank" rel="noopener" class="contact__link">WhatsApp</a>
                     </div>
                 </div>
 
