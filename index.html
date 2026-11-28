@@ -5,11 +5,32 @@
     <!-- Hace que la web sea responsive en móvil -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Seguridad: el sitio solo puede cargar recursos propios.
+         Si agregas scripts, fuentes o imágenes externas, añade su dominio aquí. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
     <!-- SEO básico: ayuda a que buscadores y redes muestren bien el portafolio -->
     <meta name="description" content="Portafolio de Alejandro Martínez, estudiante de Ingeniería en Desarrollo de Software enfocado en ciberseguridad.">
+    <meta name="author" content="Alejandro Martínez">
+    <meta name="theme-color" content="#020617">
+    <link rel="canonical" href="https://portfolio.alejandromtz.dev/">
+
+    <!-- Open Graph / redes sociales: vista previa al compartir el link -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Alejandro Martínez">
     <meta property="og:title" content="Portafolio | Alejandro Martínez">
     <meta property="og:description" content="Proyectos, habilidades y experiencia de Alejandro Martínez.">
-    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://portfolio.alejandromtz.dev/">
+    <meta property="og:image" content="https://portfolio.alejandromtz.dev/img/perfil.jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="1200">
+    <meta property="og:image:alt" content="Foto de Alejandro Martínez">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Portafolio | Alejandro Martínez">
+    <meta name="twitter:description" content="Proyectos, habilidades y experiencia de Alejandro Martínez.">
+    <meta name="twitter:image" content="https://portfolio.alejandromtz.dev/img/perfil.jpeg">
 
     <title>Portafolio | Alejandro Martínez</title>
 
@@ -25,18 +46,32 @@
 
     <!-- Si el usuario tiene JS desactivado, el observer de script.js nunca
          añade la clase "visible": forzamos que el contenido se muestre igual -->
-    <noscript>
-        <style>
-            .section, .project-card, .blog-card, .skills-block {
-                opacity: 1 !important;
-                transform: none !important;
-            }
-        </style>
-    </noscript>
+    <noscript><link rel="stylesheet" href="styles/noscript.css"></noscript>
+
+    <!-- Datos estructurados: ayudan a Google a asociar tu nombre con tus perfiles.
+         (application/ld+json no se ejecuta, por eso la CSP no lo bloquea) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Alejandro Martínez",
+        "url": "https://portfolio.alejandromtz.dev/",
+        "image": "https://portfolio.alejandromtz.dev/img/perfil.jpeg",
+        "jobTitle": "Estudiante de Ingeniería en Desarrollo de Software",
+        "knowsAbout": ["Desarrollo web", "Ciberseguridad", "Python", "Django", "JavaScript"],
+        "sameAs": [
+            "https://github.com/ALX1920",
+            "https://www.linkedin.com/in/alejandro-martinez-622a52313"
+        ]
+    }
+    </script>
 </head>
 <body>
-    <div class="bg-gradient bg-gradient-1"></div>
-    <div class="bg-gradient bg-gradient-2"></div>
+    <!-- Accesibilidad: permite saltar el menú con teclado o lector de pantalla -->
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+
+    <div class="bg-gradient bg-gradient-1" aria-hidden="true"></div>
+    <div class="bg-gradient bg-gradient-2" aria-hidden="true"></div>
 
     <!-- ===========================
          CABECERA / NAVBAR
@@ -75,7 +110,7 @@
     <!-- ===========================
          SECCIÓN INICIO / HERO
     ============================ -->
-    <main id="inicio" class="main">
+    <main id="contenido" class="main" tabindex="-1">
         <section class="hero container">
             <div class="hero__content">
                 <span class="hero__tag">Enfocado en Ciberseguridad (en formación)</span>

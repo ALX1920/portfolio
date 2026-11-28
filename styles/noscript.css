@@ -1,0 +1,14 @@
+/* ==========================================
+   NOSCRIPT.CSS
+   Solo se carga si JavaScript está desactivado.
+   Sin JS, el observer de script.js nunca añade la clase
+   "visible": forzamos que el contenido se muestre igual.
+   (Va en archivo aparte porque la CSP bloquea <style> inline.)
+========================================== */
+.section,
+.project-card,
+.blog-card,
+.skills-block {
+    opacity: 1 !important;
+    transform: none !important;
+}

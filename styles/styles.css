@@ -401,3 +401,79 @@ a {
         display: none;
     }
 }
+
+/* ==========================================
+   ACCESIBILIDAD
+========================================== */
+
+/* Enlace "Saltar al contenido": oculto hasta recibir foco con Tab */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    z-index: 100;
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-blue);
+    color: #020617;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.skip-link:focus {
+    top: 12px;
+}
+
+/* El <main> recibe foco desde el skip link: sin contorno visible */
+.main:focus {
+    outline: none;
+}
+
+/* Contorno visible solo al navegar con teclado */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.btn:focus-visible,
+.social-link:focus-visible,
+.cv__link:focus-visible,
+.contact__copy:focus-visible {
+    border-radius: var(--radius-pill);
+}
+
+/* Respeta a quien desactiva animaciones en su sistema */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .section,
+    .project-card,
+    .blog-card,
+    .skills-block {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ==========================================
+   PÁGINA 404
+========================================== */
+.not-found {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 16px;
+}
